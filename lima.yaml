@@ -1,0 +1,31 @@
+# Lima VM for cucumber-puppet development
+# Uses Ubuntu 16.04 (Xenial) which has native Ruby 2.0.0 packages
+vmType: "qemu"
+arch: "x86_64"
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/16.04/release/ubuntu-16.04-server-cloudimg-amd64.img"
+    arch: "x86_64"
+
+cpus: 2
+memory: "2GiB"
+disk: "10GiB"
+
+mounts:
+  - location: "~"
+  - location: "{{.Param.repo_path}}"
+    writable: true
+    mountPoint: "/workspace/cucumber-puppet"
+
+param:
+  repo_path: "~"
+
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux
+      apt-get update
+      apt-get install -y ruby2.0 ruby2.0-dev build-essential git libxml2-dev libxslt1-dev zlib1g-dev
+      update-alternatives --install /usr/bin/ruby ruby /usr/bin/ruby2.0 1
+      update-alternatives --install /usr/bin/gem gem /usr/bin/gem2.0 1
+      gem install bundler -v '< 2' --no-document

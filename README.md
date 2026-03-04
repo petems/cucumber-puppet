@@ -38,6 +38,25 @@ Apply your policy
 
     $ cucumber-puppet features/catalog/policy.feature
 
+## Development with Lima (macOS)
+
+This project can be developed inside a Lima VM (useful when local Ruby/Puppet
+versions are too new for this codebase).
+
+Install Lima and bootstrap the VM:
+
+    $ brew install lima
+    $ ./script/lima-setup.sh
+
+Run the test suite in the VM:
+
+    $ limactl shell cucumber-puppet -- bash -lc 'cd /workspace/cucumber-puppet && bundle exec rake tests'
+
+If you created the VM before the current `lima.yaml` mount settings, recreate it:
+
+    $ limactl delete cucumber-puppet
+    $ ./script/lima-setup.sh
+
 An example use case can be found at
 https://github.com/nistude/cucumber-puppet.example.
 
