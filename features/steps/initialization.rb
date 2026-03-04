@@ -44,6 +44,6 @@ When /^I generate "([^\"]*)" for puppet version "([^\"]*)"$/ do |generator, vers
 end
 
 Then /^cucumber\-puppet's support infrastructure should be created$/ do
-  fail unless File.exists?("features/steps/puppet.rb")
-  fail unless File.exists?("features/support/world.rb")
+  fail unless File.exist?("features/steps/puppet.rb")
+  fail unless File.exist?("features/support/world.rb")
 end

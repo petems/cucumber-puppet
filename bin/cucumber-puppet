@@ -36,7 +36,7 @@ args.each do |arg|
   else
     next if arg =~ /^-/
     # this arg should be a filename
-    next if not File.exists?(arg)
+    next if not File.exist?(arg)
 
     file = File.expand_path(arg).split('/')
     until file.empty?

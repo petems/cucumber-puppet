@@ -16,5 +16,5 @@ Then /^it should show usage information$/ do
 end
 
 Then /^there should be a file "([^\"]*)"$/ do |file|
-  fail unless File.exists?(file)
+  fail unless File.exist?(file)
 end
