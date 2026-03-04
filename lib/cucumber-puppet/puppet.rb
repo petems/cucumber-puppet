@@ -1,3 +1,8 @@
+begin
+  require 'syck'
+rescue LoadError
+  # syck not available, not needed on Ruby < 2.0
+end
 require 'puppet'
 
 # A class for accessing Puppet's internal state regarding a certain node or
