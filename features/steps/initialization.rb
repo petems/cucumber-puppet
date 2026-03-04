@@ -34,11 +34,9 @@ When /^I generate "([^\"]*)" for puppet version "([^\"]*)"$/ do |generator, vers
   fail unless system("ruby -I#{basedir}/lib #{basedir}/bin/cucumber-puppet-gen #{generator} #{version} > /dev/null")
   if generator == "world"
     oldworld = IO.read("features/support/world.rb")
-    newworld = []
-    newworld << "$LOAD_PATH.unshift '#{basedir}/lib'\n"
-    newworld << oldworld
     world = File.open("features/support/world.rb", "w")
-    world << newworld
+    world << "$LOAD_PATH.unshift '#{basedir}/lib'\n"
+    world << oldworld
     world.close
   end
 end
