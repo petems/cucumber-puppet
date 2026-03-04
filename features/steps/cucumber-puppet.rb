@@ -1,5 +1,5 @@
 When /^I run cucumber\-puppet with option "([^\"]*)"$/ do |option|
-  basedir = File.dirname(__FILE__) + "/../.."
+  basedir = File.expand_path(File.dirname(__FILE__) + "/../..")
   @output = `ruby -I#{basedir}/lib #{basedir}/bin/cucumber-puppet #{option} 2>&1`
 end
 
