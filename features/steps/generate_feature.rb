@@ -1,13 +1,13 @@
 Given /^a working directory of "([^\"]*)"$/ do |dir|
   dir.split('/').each do |d|
-    Dir.mkdir(d) unless File.exists?(d)
+    Dir.mkdir(d) unless File.exist?(d)
     Dir.chdir(d)
   end
 end
 
 Then /^feature "([^\"]*)" should exist in "([^\"]*)"$/ do |feature, path|
   @featurefile = "#{path}/#{feature}.feature"
-  fail unless File.exists?(@featurefile)
+  fail unless File.exist?(@featurefile)
 end
 
 Then /^it should contain "([^\"]*)"$/ do |content|

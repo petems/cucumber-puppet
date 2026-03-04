@@ -1,3 +1,18 @@
+0.5.0
+- drop support for Ruby < 2.0.0 and Puppet < 3.0
+- remove String#to_a usage (Ruby 1.9+ compatibility)
+- remove Dir.mktmpdir polyfill (Ruby 2.0 stdlib)
+- replace File.exists? with File.exist? (deprecated in Ruby 2.1)
+- fix Dir.glob().to_s behavior change in Rakefile
+- remove Puppet 0.24/0.25/2.6 fallback code paths
+- remove Puppet 2.6 workaround in generated steps
+- update dependencies to modern versions
+- use Puppet.initialize_settings instead of deprecated Puppet.parse_config
+- fix Array#to_s behavior change in generated world.rb (Ruby 1.9+)
+- fix resource alias handling for single-alias strings
+- add syck gem for Puppet 3.x safe_yaml compatibility
+- use File.expand_path for basedir in feature steps
+
 0.3.7
 - silence a rake warning with newer rake
 

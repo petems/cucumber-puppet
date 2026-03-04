@@ -30,20 +30,18 @@ When /^I generate "([^\"]*)"$/ do |generator|
 end
 
 When /^I generate "([^\"]*)" for puppet version "([^\"]*)"$/ do |generator, version|
-  basedir = File.dirname(__FILE__) + "/../.."
+  basedir = File.expand_path(File.dirname(__FILE__) + "/../..")
   fail unless system("ruby -I#{basedir}/lib #{basedir}/bin/cucumber-puppet-gen #{generator} #{version} > /dev/null")
   if generator == "world"
     oldworld = IO.read("features/support/world.rb")
-    newworld = []
-    newworld << "$LOAD_PATH.unshift '#{basedir}/lib'\n"
-    newworld << oldworld
     world = File.open("features/support/world.rb", "w")
-    world << newworld
+    world << "$LOAD_PATH.unshift '#{basedir}/lib'\n"
+    world << oldworld
     world.close
   end
 end
 
 Then /^cucumber\-puppet's support infrastructure should be created$/ do
-  fail unless File.exists?("features/steps/puppet.rb")
-  fail unless File.exists?("features/support/world.rb")
+  fail unless File.exist?("features/steps/puppet.rb")
+  fail unless File.exist?("features/support/world.rb")
 end

@@ -1,5 +1,5 @@
 When /^I run cucumber\-puppet with option "([^\"]*)"$/ do |option|
-  basedir = File.dirname(__FILE__) + "/../.."
+  basedir = File.expand_path(File.dirname(__FILE__) + "/../..")
   @output = `ruby -I#{basedir}/lib #{basedir}/bin/cucumber-puppet #{option} 2>&1`
 end
 
@@ -16,5 +16,5 @@ Then /^it should show usage information$/ do
 end
 
 Then /^there should be a file "([^\"]*)"$/ do |file|
-  fail unless File.exists?(file)
+  fail unless File.exist?(file)
 end

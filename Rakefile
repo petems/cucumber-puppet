@@ -18,7 +18,7 @@ end
 desc "build gem"
 task :build => [:build_docs] do
   sh("gem build cucumber-puppet.gemspec")
-  exit 1 unless File.exists?(Dir.glob("cucumber-puppet-*.gem").to_s)
+  exit 1 if Dir.glob("cucumber-puppet-*.gem").empty?
 
   FileUtils.mkdir_p('pkg')
   puts
