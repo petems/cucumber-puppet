@@ -1,3 +1,8 @@
+begin
+  require 'syck'
+rescue LoadError
+  # syck not available, not needed on Ruby < 2.0
+end
 require 'puppet'
 
 # A class for accessing Puppet's internal state regarding a certain node or
@@ -37,7 +42,7 @@ class CucumberPuppet
   def klass=(klass)
     if klass.class == String
       # XXX sth like klass.split(/,/) and remove whitespace
-      @klass = klass.to_a
+      @klass = [klass]
     elsif klass.class == Hash
       @klass = klass
     else
@@ -49,9 +54,9 @@ class CucumberPuppet
   def compile_catalog( node = nil )
     Puppet.settings.handlearg("--confdir", @puppetcfg['confdir'])
     begin
-      Puppet.initialize_settings unless Puppet.settings.send(:global_defaults_initialized?)
-    rescue NameError
-      Puppet.parse_config
+      Puppet.initialize_settings
+    rescue Puppet::DevError
+      # already initialized
     end
     # reset confdir in case it got overwritten
     @puppetcfg.each do |option,value|
@@ -64,16 +69,12 @@ class CucumberPuppet
     end
 
     # Compile our catalog
-    begin
-      @catalog = Puppet::Resource::Catalog.indirection.find(node.name, :use_node => node)
-    rescue NameError
-      @catalog = Puppet::Node::Catalog.find(node.name, :use_node => node)
-    end
+    @catalog = Puppet::Resource::Catalog.indirection.find(node.name, :use_node => node)
 
     # XXX could not find this in puppet
     catalog_resources.each do |resource|
       next unless resource[:alias]
-      resource[:alias].each do |a|
+      Array(resource[:alias]).each do |a|
         # "foo" -> "Package[foo]"
         @aliases["#{resource.type}[#{a}]"] = resource
       end
@@ -88,18 +89,6 @@ class CucumberPuppet
 
   # Returns an Array with the catalog's Puppet::Resource objects.
   def catalog_resources
-    # This method exists to supply a common interface to the puppet catalog
-    # for different versions of puppet.
-    @catalog.resources.map do |r|
-      if r.is_a?(String)
-        # puppet 0.25 and older
-        resource(r)
-      elsif r.is_a?(Puppet::Resource)
-        # puppet 2.6 and newer
-        r
-      else
-        raise "Unknown resource object #{r.class}"
-      end
-    end
+    @catalog.resources
   end
 end
