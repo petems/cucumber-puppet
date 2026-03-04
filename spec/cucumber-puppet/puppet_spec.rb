@@ -86,7 +86,7 @@ describe CucumberPuppet do
 
     it 'collects resource aliases' do
       r1 = mock("r1")
-      r1.stub(:[]).with(:alias).and_return("foo")
+      r1.stub(:[]).with(:alias).and_return(["foo"])
       r1.stub(:type).and_return("Type")
       @catalog.stub(:resources).and_return([r1])
       c.compile_catalog
